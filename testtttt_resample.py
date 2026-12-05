@@ -1,13 +1,18 @@
 import glob
+from pathlib import Path
 
 from satpy import Scene
 import numpy as np
 from pyresample import AreaDefinition
 from osgeo import gdal_array, gdal, osr
 
+
 avhrr_gac_files = glob.glob("C:/Users/Administrator/Downloads/*GHRR*.*")
 for gac in avhrr_gac_files:
     print(gac)
+
+    path_gac = Path(gac)
+    filename = path_gac.stem
 
     scn = Scene(filenames=[gac], reader="avhrr_l1b_gaclac",
                 reader_kwargs={"tle_dir": "C:/Users/Administrator/Downloads/",
@@ -26,14 +31,13 @@ for gac in avhrr_gac_files:
 
     parts = 1
 
-    for part in range(1, parts + 1):
-        start_line = (part - 1) * (row // parts)
-        end_line = part * (row // parts)
-
-        if part % 2 == 1:
-            end_line += overlap
+    for part in range(1, 3):
+        if part == 1:
+            start_line = None
+            end_line = row + overlap
         else:
-            start_line -= overlap
+            start_line = row - overlap
+            end_line = None
 
         part_scn = Scene(filenames=[gac], reader="avhrr_l1b_gaclac",
                          reader_kwargs={"tle_dir": "C:/Users/Administrator/Downloads/",
@@ -44,7 +48,7 @@ for gac in avhrr_gac_files:
         part_scn.load(["overview_day"])
         part_scn_resample = part_scn.resample(world_area, resampler="gdal", method=gdal.GRA_NearestNeighbour)
         part_scn_resample.save_dataset("overview_day",
-                                       filename=f"{part_scn["overview_day"].attrs["platform_name"]}_part{part}_overview_day_{part_scn["overview_day"].start_time.strftime("%y%m%d_%H%M%S")}_{part_scn["overview_day"].end_time.strftime("%y%m%d_%H%M%S")}.tif",
+                                       filename=f"{part_scn["overview_day"].attrs["platform_name"]}_{filename}_part{part}_overview_day_{part_scn["overview_day"].start_time.strftime("%y%m%d_%H%M%S")}_{part_scn["overview_day"].end_time.strftime("%y%m%d_%H%M%S")}.tif",
                                        fill_value=0)
 
 #     scn = Scene(filenames=[gac], reader="avhrr_l1b_gaclac")
