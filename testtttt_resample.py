@@ -21,13 +21,13 @@ for gac in avhrr_gac_files:
     scn.load(["solar_zenith_angle"])
     sza = scn["solar_zenith_angle"].values
     row, col = np.unravel_index(np.nanargmax(sza), sza.shape)
-    row, col = sza.shape
-
-    part_height = 100
-    overlap = 20
-    step = part_height - overlap
-    parts = max(1, math.ceil((row - part_height) / step) + 1)
-    print(parts)
+    # row, col = sza.shape
+    #
+    # part_height = 500
+    # overlap = 80
+    # step = part_height - overlap
+    # parts = max(1, math.ceil((row - part_height) / step) + 1)
+    # print(parts)
 
     # world_area = AreaDefinition(area_id="cn_disk", proj_id="ortho", description="cn disk",
     #                             projection="+proj=ortho +lon_0=105 +datum=WGS84 +ellps=WGS84 +units=m +no_defs",
@@ -36,16 +36,17 @@ for gac in avhrr_gac_files:
                                 projection="EPSG:4326",
                                 area_extent=(-180, -90, 180, 90), width=10000, height=5000)
 
-    for part in range(1, parts + 1):
-        # if part == 1:
-        #     start_line = None
-        #     end_line = row + overlap
-        # else:
-        #     start_line = row - overlap
-        #     end_line = None
-        start_line = (part - 1) * step
-        end_line = min(start_line + part_height, row)
-        print(start_line, end_line)
+    overlap = 100
+    for part in range(1, 3):
+        if part == 1:
+            start_line = None
+            end_line = row + overlap
+        else:
+            start_line = row - overlap
+            end_line = None
+        # start_line = (part - 1) * step
+        # end_line = min(start_line + part_height, row)
+        # print(start_line, end_line)
 
         part_scn = Scene(filenames=[gac], reader="avhrr_l1b_gaclac",
                          reader_kwargs={"tle_dir": "C:/Users/Administrator/Downloads/",
