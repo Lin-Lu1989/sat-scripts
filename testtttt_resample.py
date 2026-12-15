@@ -46,7 +46,7 @@ for gac in avhrr_gac_files:
             end_line = None
         # start_line = (part - 1) * step
         # end_line = min(start_line + part_height, row)
-        # print(start_line, end_line)
+        print(start_line, end_line)
 
         part_scn = Scene(filenames=[gac], reader="avhrr_l1b_gaclac",
                          reader_kwargs={"tle_dir": "C:/Users/Administrator/Downloads/",
