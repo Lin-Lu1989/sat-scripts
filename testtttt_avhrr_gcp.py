@@ -23,8 +23,8 @@ for gac in avhrr_gac_files:
     row, col = np.unravel_index(np.nanargmax(sza), sza.shape)
     row, col = sza.shape
 
-    part_height = 500
-    overlap = 80
+    part_height = 3000
+    overlap = 150
     step = part_height - overlap
     parts = max(1, math.ceil((row - part_height) / step) + 1)
     print(parts)
@@ -49,7 +49,7 @@ for gac in avhrr_gac_files:
                                         })
         product_name = "overview_day"
         part_scn.load([product_name])
-        part_scn_resample = part_scn.resample(world_area, resampler="gdal", method=gdal.GRA_NearestNeighbour)
+        part_scn_resample = part_scn.resample(world_area, resampler="gdal", method=gdal.GRA_Lanczos)
         part_scn_resample.save_dataset(product_name,
                                        filename=f"{part_scn[product_name].attrs["platform_name"]}_{filename}_part{part}_{product_name}_{part_scn[product_name].start_time.strftime("%y%m%d_%H%M%S")}_{part_scn[product_name].end_time.strftime("%y%m%d_%H%M%S")}.tif",
                                        fill_value=0)
