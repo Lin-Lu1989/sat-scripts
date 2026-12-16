@@ -23,8 +23,8 @@ for gac in avhrr_gac_files:
     row, col = np.unravel_index(np.nanargmax(sza), sza.shape)
     row, col = sza.shape
 
-    part_height = 1000
-    overlap = 150
+    part_height = 500
+    overlap = 75
     step = part_height - overlap
     parts = max(1, math.ceil((row - part_height) / step) + 1)
     print(parts)
